@@ -14,11 +14,11 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
-    const user = await User.findOne({ username: req.body.username });
+    const user = await User.findOne({ email: req.body.email });
     if (!user || !user.comparePassword(req.body.password)) {
       throw new Error("Invalid username or password!");
     }
-    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET_KEY, {
       expiresIn: "1d",
     });
     res.json({ message: "Login successful", token });
@@ -29,8 +29,7 @@ exports.login = async (req, res) => {
 
 exports.me = async (req, res) => {
   try {
-    const user = await User.findById(req.user); //Notice you can use req.user here?
-    //It came from your middleware -> because you set req.user = user
+    const user = await User.findById(req.user);
     if (!user) {
       throw new Error("User Not Found");
     }
