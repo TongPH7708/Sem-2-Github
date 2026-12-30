@@ -161,6 +161,8 @@ const users = [
   },
 ];
 
+const Booking = require("./models/Booking")
+
 const bookings = [
   { user: "aisha@example.com", event: "Year-End Indie Night", tickets: 2 },
   { user: "aisha@example.com", event: "JavaScript Penang Meetup", tickets: 1 },

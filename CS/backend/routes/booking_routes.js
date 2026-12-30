@@ -1,6 +1,6 @@
 const express = require("express")
 
-const event_controller = require ("../controllers/event_controller")
+const booking_controller = require ("../controllers/booking_controller")
 const admin = require("../middlewares/admin")
 const auth = require("../middlewares/auth")
 
@@ -8,13 +8,13 @@ const router = express.Router()
 
 router.use(express.json())
 
-router.get("/", event_controller.allEvents)
-router.get("/:id", event_controller.getEventById)
+router.get("/", auth, booking_controller.allBookings)
+router.get("/:id", auth, booking_controller.getBookingById)
 
-router.post("/", auth, admin, event_controller.createEvent)
+router.post("/", auth, admin, booking_controller.createBooking)
 
-router.put("/:id", auth, admin, event_controller.updateEvent)
+router.put("/:id", auth, admin, booking_controller.updateBooking)
 
-router.delete("/:id", auth, admin, event_controller.deleteEvent)
+router.delete("/:id", auth, admin, booking_controller.deleteBooking)
 
 module.exports = router

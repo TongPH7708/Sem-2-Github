@@ -2,13 +2,15 @@ const express = require("express");
 const mongoose = require("mongoose");
 const venue_route = require("./routes/venue_routes");
 const event_route = require("./routes/event_routes");
-const user_route = require("./routes/user_route")
+const user_route = require("./routes/user_route");
+const booking_route = require("./routes/booking_routes")
 const app = express();
 const PORT = 3000;
 require("dotenv").config();
 
 app.use("/venues", venue_route);
 app.use("/events", event_route);
+app.use("/booking", booking_route)
 app.use("/user", user_route)
 
 mongoose

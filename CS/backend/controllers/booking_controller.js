@@ -3,9 +3,11 @@ const Event = require("../models/Event");
 
 exports.allBookings = async (req, res) => {
   try {
+    const { category, venue, from, to } = req.query;
+
     const requestQuery = {};
-    if (category !== undefined) requestQuery.category = category
-    if (venue !== undefined) requestQuery.venue = venue
+    if (category !== undefined) requestQuery.category = category;
+    if (venue !== undefined) requestQuery.venue = venue;
     if (from !== undefined || to !== undefined) {
       requestQuery.date = {};
       if (from !== undefined) requestQuery.date.$gte = from;
