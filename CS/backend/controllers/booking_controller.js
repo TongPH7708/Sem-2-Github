@@ -3,16 +3,7 @@ const Event = require("../models/Event");
 
 exports.allBookings = async (req, res) => {
   try {
-    const { category, venue, from, to } = req.query;
-
-    const requestQuery = {};
-    if (category !== undefined) requestQuery.category = category;
-    if (venue !== undefined) requestQuery.venue = venue;
-    if (from !== undefined || to !== undefined) {
-      requestQuery.date = {};
-      if (from !== undefined) requestQuery.date.$gte = from;
-      if (to !== undefined) requestQuery.date.$lte = to;
-    }
+    let requestQuery = {};
 
     if (req.user.role !== "admin") {
       requestQuery.user = req.user._id;
@@ -27,7 +18,7 @@ exports.allBookings = async (req, res) => {
       })
       .populate("user", "name email");
 
-    res.status(200).json(bookings);
+    res.json(bookings);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -35,30 +26,26 @@ exports.allBookings = async (req, res) => {
 
 exports.getBookingById = async (req, res) => {
   try {
-    const booking = await Booking.findById(req.params.id);
+    const booking = await Booking.findById(req.params.id)
+      .populate({
+        path: "event",
+        populate: {
+          path: "venue",
+        },
+      })
+      .populate("user", "name email");
 
     if (!booking) {
-      return res.status(404).json({
-        error: "Booking not found",
-      });
+      return res.status(404).json({ error: "Booking not found" });
     }
 
-    if (!booking.user.equals(req.user._id) && req.user.role !== "admin") {
+    if (req.user.role !== "admin" && !booking.user._id.equals(req.user._id)) {
       return res.status(403).json({
         error: "This is not your booking",
       });
     }
 
-    await booking.populate({
-      path: "event",
-      populate: {
-        path: "venue",
-      },
-    });
-
-    await booking.populate("user", "name email");
-
-    res.status(200).json(booking);
+    res.json(booking);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -83,8 +70,8 @@ exports.createBooking = async (req, res) => {
     await newBooking.save();
 
     res.status(201).json(newBooking);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 };
 
@@ -108,15 +95,16 @@ exports.updateBooking = async (req, res) => {
 
     await booking.save();
 
-    res.status(200).json(booking);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.json(booking);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 };
 
 exports.deleteBooking = async (req, res) => {
   try {
-    const booking = await Booking.findById(req.params.id);
+    const booking = await Booking.findByIdAndDelete(req.params.id);
+    const remainingBooking = await Booking.find();
 
     if (!booking) {
       return res.status(404).json({
@@ -124,17 +112,17 @@ exports.deleteBooking = async (req, res) => {
       });
     }
 
-    if (!booking.user.equals(req.user._id) && req.user.role !== "admin") {
+    if (req.user.role !== "admin" && !booking.user.equals(req.user._id)) {
       return res.status(403).json({
         error: "This is not your booking",
       });
     }
 
-    await booking.deleteOne();
 
-    res.status(200).json({
+    res.json({
       message: "Booking deleted successfully",
       booking: booking,
+      remainingBooking: remainingBooking
     });
   } catch (error) {
     res.status(500).json({ error: error.message });

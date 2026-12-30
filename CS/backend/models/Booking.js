@@ -9,9 +9,9 @@ const bookingSchema = new Schema ({
         ref: Event
     },
     user:{
-        type: String,
+        type: Schema.Types.ObjectId,
         required: true,
-        ref: User
+        ref: "User"
     },
     tickets: {
         type: Number,
