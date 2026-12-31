@@ -103,18 +103,19 @@ exports.updateBooking = async (req, res) => {
 
 exports.deleteBooking = async (req, res) => {
   try {
+
+    if (req.user.role !== "admin" && !booking.user.equals(req.user._id)) {
+      return res.status(403).json({
+        error: "This is not your booking",
+      });
+    }
+    
     const booking = await Booking.findByIdAndDelete(req.params.id);
     const remainingBooking = await Booking.find();
 
     if (!booking) {
       return res.status(404).json({
         error: "Booking not found",
-      });
-    }
-
-    if (req.user.role !== "admin" && !booking.user.equals(req.user._id)) {
-      return res.status(403).json({
-        error: "This is not your booking",
       });
     }
 

@@ -1,0 +1,24 @@
+info:
+  name: Create Instructor
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/instructor
+  body:
+    type: json
+    data: |-
+      {
+        "name":"Paul",
+        "qualification": "Masters in education",
+        "profile": "Very good instructor, specialises in Data Science"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

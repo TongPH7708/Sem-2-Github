@@ -1,0 +1,18 @@
+info:
+  name: Get All Products
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:3000/products
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjJiMjk1ZDcxZjIwMjU3OTBjMjRkMDYiLCJpYXQiOjE3OTc5OTA4MjIsImV4cCI6MTc5ODA3NzIyMn0.1inpIQCDEv3orR4lVT9zX5lU5nuY1BAFPgiks6_sHxU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

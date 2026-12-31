@@ -1,0 +1,19 @@
+info:
+  name: Delete Event
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3000/events/6b32000ef261d8aa942b9059
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

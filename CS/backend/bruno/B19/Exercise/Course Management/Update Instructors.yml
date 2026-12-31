@@ -1,0 +1,22 @@
+info:
+  name: Update Instructors
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: http://localhost:3000/instructor/6b23455162f5bbf03b755267
+  body:
+    type: json
+    data: |-
+      {
+        "name":"Mike"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

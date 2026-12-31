@@ -1,0 +1,27 @@
+info:
+  name: Add Venue
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/venues
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hilltop Pavilion",
+        "address": "8 Jalan Bukit Bendera",
+        "city": "Air Itam",
+        "capacity": 120
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0NmJmNWM2ZjljZmE3M2M4OTBiMjUiLCJpYXQiOjE3OTg1OTc5MjUsImV4cCI6MTc5ODY4NDMyNX0.vaI9sWSJKLpMR3GwcWZIlqNKP_yR2vUEnjMbpJ5CXDE
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

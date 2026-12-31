@@ -1,0 +1,22 @@
+info:
+  name: Update Course
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://localhost:3000/course/6b2359e72718bf7286bae3cd
+  body:
+    type: json
+    data: |-
+      {
+        "instructor":"6b2887871935ec4fd1b06d6d"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

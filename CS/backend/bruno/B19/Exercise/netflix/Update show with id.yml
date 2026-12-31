@@ -1,0 +1,22 @@
+info:
+  name: Update show with id
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: http://localhost:3000/shows/6b1f68610e913da430537cd5
+  body:
+    type: json
+    data: |-
+      {
+        "title": "How I Met Your Mother"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

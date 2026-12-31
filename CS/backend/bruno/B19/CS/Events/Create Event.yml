@@ -1,0 +1,19 @@
+info:
+  name: Create Event
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/events
+  body:
+    type: json
+    data: '{ "title": "Year-Start Indie Night", "category": "Music", "date": "2026-12-12T20:00:00+08:00", "price": 45, "venue": "6b31fa0e3b584286ed17feb3", "description": "Five local indie bands, one long night." }'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

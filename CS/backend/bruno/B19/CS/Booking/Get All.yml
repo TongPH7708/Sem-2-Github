@@ -1,0 +1,18 @@
+info:
+  name: Get All
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:3000/booking
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM1MmE3MTdmNmU4ZjI4YmQ0Y2ZiZmQiLCJpYXQiOjE3OTg2NDYzOTksImV4cCI6MTc5ODczMjc5OX0.sFosf4K4JWpnAAolE_QNsTWjp_Z6IZ7_YLWxneiP5C8
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

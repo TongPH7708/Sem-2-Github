@@ -1,0 +1,21 @@
+info:
+  name: Delete Product
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: http://localhost:3000/products/6b2b3c7efbdc1912b8cddb8b
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjJiMjk1ZDcxZjIwMjU3OTBjMjRkMDYiLCJpYXQiOjE3OTc5OTA4MjIsImV4cCI6MTc5ODA3NzIyMn0.1inpIQCDEv3orR4lVT9zX5lU5nuY1BAFPgiks6_sHxU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

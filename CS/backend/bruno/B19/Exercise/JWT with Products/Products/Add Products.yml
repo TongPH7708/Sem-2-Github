@@ -1,0 +1,29 @@
+info:
+  name: Add Products
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/products
+  body:
+    type: json
+    data: |
+      {
+        "name": "Product Name",
+        "description": "Product description",
+        "price": 99.99,
+        "category": "Electronics",
+        "inStock": true,
+        "imageUrl": "https://example.com/image.jpg"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjJiMjk1ZDcxZjIwMjU3OTBjMjRkMDYiLCJpYXQiOjE3OTc5OTA4MjIsImV4cCI6MTc5ODA3NzIyMn0.1inpIQCDEv3orR4lVT9zX5lU5nuY1BAFPgiks6_sHxU
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

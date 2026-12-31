@@ -1,0 +1,48 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/booking/6b34a8bbf0034597e17191a3
+  body:
+    type: json
+    data: |-
+      {
+        "_id": "6b34a8bbf0034597e17191a3",
+        "event": {
+          "_id": "6b34a8bbf0034597e1719191",
+          "title": "Hawker Food Fair",
+          "description": "Fifty stalls of Penang street food under one roof.",
+          "category": "Food",
+          "date": "2026-12-20T03:00:00.000Z",
+          "price": 0,
+          "venue": {
+            "_id": "6b34a8bbf0034597e171918f",
+            "name": "Mainland Expo Centre",
+            "address": "100 Jalan Bagan Luar",
+            "city": "Butterworth",
+            "capacity": 1000,
+            "__v": 0
+          },
+          "__v": 0
+        },
+        "user": {
+          "_id": "6b34a8bbf0034597e171919e",
+          "name": "Ben Tan",
+          "email": "ben@example.com"
+        },
+        "tickets": 3,
+        "__v": 0
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjM0YThiYmYwMDM0NTk3ZTE3MTkxOWUiLCJpYXQiOjE3OTg2MTMxOTMsImV4cCI6MTc5ODY5OTU5M30.GZc11tfxtpkM2fglhZA5Jlzh2q7aCGB_ZDmeVKOag4k
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

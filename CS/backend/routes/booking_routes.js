@@ -14,6 +14,6 @@ router.post("/", auth, booking_controller.createBooking)
 
 router.put("/:id", auth, booking_controller.updateBooking)
 
-router.delete("/:id", auth,booking_controller.deleteBooking)
+router.delete("/:id", auth, booking_controller.deleteBooking)
 
 module.exports = router
